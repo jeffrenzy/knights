@@ -6,8 +6,8 @@
 - [Home](https://jeffrenzy.github.io/knights/index.md)
 - [Contact](https://jeffrenzy.github.io/knights/contact/index.md): this is meta description
 
-## Council Events
-- [Council Events](https://jeffrenzy.github.io/knights/programs/index.md): Explore events and activities from our council.
+## Council Programs
+- [Council Programs](https://jeffrenzy.github.io/knights/programs/index.md): Explore programs from our council.
 
 - [Coats for kids](https://jeffrenzy.github.io/knights/programs/coats-for-kids/index.md): Growing together and giving coats.
 - [Community Service](https://jeffrenzy.github.io/knights/programs/community-service/index.md): Putting our faith into action through service.
