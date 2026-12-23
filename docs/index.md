@@ -1,5 +1,5 @@
 # Knights of Columbus
 
-> Hugo & Tailwindcss Starter
+> Knights of Columbus Council 6767
 
 <no value>

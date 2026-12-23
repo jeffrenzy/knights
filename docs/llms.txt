@@ -1,10 +1,17 @@
 # Knights of Columbus
 
-> Hugo & Tailwindcss Starter
+> Knights of Columbus Council 6767
 
 ## Pages
 - [Home](https://jeffrenzy.github.io/knights/index.md)
 - [Contact](https://jeffrenzy.github.io/knights/contact/index.md): this is meta description
+
+## Council Events
+- [Council Events](https://jeffrenzy.github.io/knights/programs/index.md): Explore events and activities from our council.
+
+- [Coats for kids](https://jeffrenzy.github.io/knights/programs/coats-for-kids/index.md): Growing together and giving coats.
+- [Community Service](https://jeffrenzy.github.io/knights/programs/community-service/index.md): Putting our faith into action through service.
+- [Food for Families](https://jeffrenzy.github.io/knights/programs/food-for-families/index.md): Helping local families put food on the table.
 
 ## Council Events
 - [Council Events](https://jeffrenzy.github.io/knights/events/index.md)

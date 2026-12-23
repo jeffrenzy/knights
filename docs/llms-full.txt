@@ -1,6 +1,6 @@
 # Knights of Columbus
 
-> Hugo & Tailwindcss Starter
+> Knights of Columbus Council 6767
 
 --------------------------------------------------------------------------------
 title: "Home"
@@ -14,6 +14,104 @@ url: https://jeffrenzy.github.io/knights/contact/index.md
 description: this is meta description
 --------------------------------------------------------------------------------
 this is meta description
+
+--------------------------------------------------------------------------------
+title: "Council Events"
+url: https://jeffrenzy.github.io/knights/programs/index.md
+description: Explore events and activities from our council.
+--------------------------------------------------------------------------------
+
+## Get Involved
+
+Explore opportunities for fellowship, charitable service,
+and parish activities.
+
+{{< posts-grid section="programs" columns="3" limit="9" >}}
+
+## Have a Question?
+
+Contact our council for more information about an event
+or how you can participate.
+
+{{< button label="Contact Us" link="contact/" style="solid" >}}
+
+--------------------------------------------------------------------------------
+title: "Coats for kids"
+url: https://jeffrenzy.github.io/knights/programs/coats-for-kids/index.md
+date: "2026-12-23"
+description: Growing together and giving coats.
+--------------------------------------------------------------------------------
+
+## Coats
+
+Kids need coats man. That's why we're giving them some - for free! Please help us buy coats for them.
+
+## Program Activities
+
+- Buying coats
+- Inspecting coats
+- Giving out coats
+
+## Get Involved
+
+Contact our council to learn about upcoming coat gatherings.
+
+{{< button label="Learn More" link="contact/" style="solid" >}}
+
+--------------------------------------------------------------------------------
+title: "Community Service"
+url: https://jeffrenzy.github.io/knights/programs/community-service/index.md
+date: "2026-12-23"
+description: Putting our faith into action through service.
+--------------------------------------------------------------------------------
+
+## Serving Where We Are Needed
+
+Our community service program connects members with opportunities
+to help others through hands-on work and charitable outreach.
+
+Projects offer a practical way to build friendships while making
+a difference in our parish and community.
+
+## Ways to Participate
+
+- Assist with parish improvement projects.
+- Support local charitable organizations.
+- Volunteer at council service activities.
+
+## Get Involved
+
+Whether you can contribute a few hours or help organize a project,
+contact our council to explore available opportunities.
+
+{{< button label="Volunteer With Us" link="contact/" style="solid" >}}
+
+--------------------------------------------------------------------------------
+title: "Food for Families"
+url: https://jeffrenzy.github.io/knights/programs/food-for-families/index.md
+date: "2026-12-23"
+description: Helping local families put food on the table.
+--------------------------------------------------------------------------------
+
+## Supporting Our Neighbors
+
+Our Food for Families program brings council members and parishioners
+together to help address hunger in our community.
+
+Through food collections and partnerships with local organizations,
+we work to provide practical assistance to families in need.
+
+## How You Can Help
+
+- Donate nonperishable food.
+- Volunteer to collect, sort, or deliver donations.
+- Help organize a parish food drive.
+
+## Get Involved
+
+Contact our council for current collection needs and volunteer opportunities.
+
+{{< button label="Contact Our Council" link="contact/" style="solid" >}}
 
 --------------------------------------------------------------------------------
 title: "Council Events"
