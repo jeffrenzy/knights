@@ -60,28 +60,24 @@ weight = 5
 
 [[main]]
 parent = "Programs"
-name = "Blog"
-url = "/blog"
+name = "Overview"
+url = "/programs/"
+weight = 1
 
 [[main]]
 parent = "Programs"
-name = "Contact"
-url = "/contact"
+name = "Free food"
+url = "/programs/food-for-families/"
 
 [[main]]
 parent = "Programs"
-name = "Authors"
-url = "/authors"
+name = "Community Service"
+url = "/programs/community-service/"
 
 [[main]]
 parent = "Programs"
-name = "Categories"
-url = "/categories"
-
-[[main]]
-parent = "Programs"
-name = "404 Page"
-url = "/404"
+name = "Coats for kids"
+url = "/programs/coats-for-kids/"
 
 
 # footer menu

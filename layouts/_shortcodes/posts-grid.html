@@ -1,0 +1,53 @@
+{{- $section := .Get "section" | default "blog" -}}
+{{- $columns := printf "%v" (.Get "columns" | default "3") -}}
+{{- $limit := printf "%v" (.Get "limit" | default "0") -}}
+{{- if not (in (slice "1" "2" "3" "4") $columns) -}}
+  {{- errorf "posts-grid: columns must be 1, 2, 3, or 4. %s" .Position -}}
+{{- else if not (findRE `^[0-9]+$` $limit) -}}
+  {{- errorf "posts-grid: limit must be a non-negative whole number. %s" .Position -}}
+{{- else -}}
+  {{- $source := .Page.Site.GetPage $section -}}
+  {{- if not $source -}}
+    {{- errorf "posts-grid: section %q was not found. Create its content folder and _index.md. %s" $section .Position -}}
+  {{- else if ne $source.Kind "section" -}}
+    {{- errorf "posts-grid: %q must be a section with _index.md, not a regular page or an index.md leaf bundle. %s" $section .Position -}}
+  {{- else -}}
+    {{- $posts := where $source.RegularPagesRecursive "RelPermalink" "ne" .Page.RelPermalink -}}
+    {{- $posts = $posts.ByDate.Reverse -}}
+    {{- if gt (int $limit) 0 -}}
+      {{- $posts = first (int $limit) $posts -}}
+    {{- end -}}
+    <style>
+      .koc-posts-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3.5rem 2rem;
+        margin: 2rem 0;
+      }
+      .koc-posts-grid__item { min-width: 0; }
+      .koc-posts-grid h4 { margin-top: 0; margin-bottom: .75rem; }
+      .koc-posts-grid h4 a { text-decoration: none; }
+      .koc-posts-grid .btn { text-decoration: none; }
+      @media (min-width: 768px) {
+        .koc-posts-grid--2,
+        .koc-posts-grid--3,
+        .koc-posts-grid--4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (min-width: 1024px) {
+        .koc-posts-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .koc-posts-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      }
+    </style>
+    <div class="koc-posts-grid koc-posts-grid--{{ $columns }} not-prose">
+      {{- range $posts -}}
+        <div class="koc-posts-grid__item">
+          {{ partial "components/grid-post-card.html" . }}
+        </div>
+      {{- else -}}
+        <p>No posts to display yet.</p>
+      {{- end -}}
+    </div>
+  {{- end -}}
+{{- end -}}

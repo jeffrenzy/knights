@@ -1,5 +1,6 @@
 ---
 title: Turkey Run
+image: "/images/placeholder.jpg"
 date: 2026-11-26
 summary: A friendly Thanksgiving run or walk with our community.
 draft: false

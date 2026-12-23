@@ -1,5 +1,6 @@
 ---
 title: Octoberfest
+image: "/images/placeholder.jpg"
 date: 2026-10-03
 summary: Celebrate autumn with food, music, and good company.
 draft: false

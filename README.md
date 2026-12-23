@@ -280,3 +280,15 @@ Don't forget to add yours.
 ## 💻 Need Customization?
 
 If you need a custom theme, theme customization, or complete website development services from scratch, you can [Hire Us](https://zeon.studio/estimate-project).
+
+
+
+
+Run this to update site:
+
+npm run build -- --destination docs --baseURL "https://jeffrenzy.github.io/knights/"
+touch docs/.nojekyll
+git add .
+git add -f docs
+git commit -m "Update website"
+git push
