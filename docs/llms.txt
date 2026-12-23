@@ -1,0 +1,71 @@
+# Knights of Columbus
+
+> Hugo & Tailwindcss Starter
+
+## Pages
+- [Home](https://jeffrenzy.github.io/knights/index.md)
+- [Contact](https://jeffrenzy.github.io/knights/contact/index.md): this is meta description
+
+## Council Events
+- [Council Events](https://jeffrenzy.github.io/knights/events/index.md)
+
+- [Christmas Party](https://jeffrenzy.github.io/knights/events/christmas-party/index.md): An evening of festive treats, holiday games, and community cheer.
+- [Turkey Run](https://jeffrenzy.github.io/knights/events/turkey-run/index.md): A friendly Thanksgiving run or walk with our community.
+- [Octoberfest](https://jeffrenzy.github.io/knights/events/octoberfest/index.md): Celebrate autumn with food, music, and good company.
+
+## Blog Posts
+- [Blog Posts](https://jeffrenzy.github.io/knights/blog/index.md): this is meta description
+
+- [How to build an Application with modern Technology](https://jeffrenzy.github.io/knights/blog/post-1/index.md): this is meta description
+- [How to build an Application with modern Technology](https://jeffrenzy.github.io/knights/blog/post-2/index.md): this is meta description
+- [How to build an Application with modern Technology](https://jeffrenzy.github.io/knights/blog/post-3/index.md): this is meta description
+- [How to build an Application with modern Technology](https://jeffrenzy.github.io/knights/blog/post-4/index.md): this is meta description
+
+## About us
+- [About us](https://jeffrenzy.github.io/knights/about/index.md): this is meta description
+
+- [About the Knights of Columbus](https://jeffrenzy.github.io/knights/about/knights/index.md): Discover the mission and principles of the Knights of Columbus.
+- [Council Officers](https://jeffrenzy.github.io/knights/about/old_officers/index.md): Meet the officers serving our Knights of Columbus council.
+- [Our Council](https://jeffrenzy.github.io/knights/about/council/index.md): Learn about our local Knights of Columbus council.
+
+## Authors
+- [Authors](https://jeffrenzy.github.io/knights/authors/index.md)
+
+- [John Doe](https://jeffrenzy.github.io/knights/authors/john-doe/index.md): this is meta description
+- [Sam Wilson](https://jeffrenzy.github.io/knights/authors/sam-wilson/index.md): this is meta description
+- [William Jacob](https://jeffrenzy.github.io/knights/authors/william-jacob/index.md): this is meta description
+
+## Council Officers
+- [Council Officers](https://jeffrenzy.github.io/knights/officers/index.md)
+
+- [Brian Quinn](https://jeffrenzy.github.io/knights/officers/brian-quinn/index.md): this is meta description
+- [James Murray](https://jeffrenzy.github.io/knights/officers/james-murray/index.md): this is meta description
+- [Joe Gatto](https://jeffrenzy.github.io/knights/officers/joe-gatto/index.md): this is meta description
+- [Sal Vulcano](https://jeffrenzy.github.io/knights/officers/sal-vulcano/index.md): this is meta description
+
+## Memberships
+- [Memberships](https://jeffrenzy.github.io/knights/membership/index.md)
+
+- [Why join?](https://jeffrenzy.github.io/knights/membership/benefits/index.md): Discover faith, fellowship, and service with the Knights of Columbus.
+
+## Pages
+- [Pages](https://jeffrenzy.github.io/knights/pages/index.md)
+
+- [Elements](https://jeffrenzy.github.io/knights/elements/index.md): This is meta description
+- [Privacy](https://jeffrenzy.github.io/knights/privacy-policy/index.md): This is meta description
+
+## Categories
+- [Categories](https://jeffrenzy.github.io/knights/categories/index.md)
+- [Application](https://jeffrenzy.github.io/knights/categories/application/index.md)
+- [Architecture](https://jeffrenzy.github.io/knights/categories/architecture/index.md)
+- [Data](https://jeffrenzy.github.io/knights/categories/data/index.md)
+- [Software](https://jeffrenzy.github.io/knights/categories/software/index.md)
+- [Technology](https://jeffrenzy.github.io/knights/categories/technology/index.md)
+
+## Tags
+- [Tags](https://jeffrenzy.github.io/knights/tags/index.md)
+- [Nextjs](https://jeffrenzy.github.io/knights/tags/nextjs/index.md)
+- [Silicon](https://jeffrenzy.github.io/knights/tags/silicon/index.md)
+- [Software](https://jeffrenzy.github.io/knights/tags/software/index.md)
+- [Tailwind](https://jeffrenzy.github.io/knights/tags/tailwind/index.md)
+- [Technology](https://jeffrenzy.github.io/knights/tags/technology/index.md)
