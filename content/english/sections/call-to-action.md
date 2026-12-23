@@ -1,15 +1,15 @@
 ---
-enable: false 
-title: "Ready to build your next project with Hugo?"
-image: "/images/call-to-action.png"
-image_alt: "Illustration of an astronaut floating among dashboard widgets"
-description: "Experience the future of web development with Hugoplate and Hugo. Build lightning-fast static sites with ease and flexibility."
+enable: true
+title: "Put Your Faith Into Action"
+image: "/images/koc_logo.png"
+image_alt: "Knights of Columbus emblem"
+description: "Grow in faith, build lasting friendships, and serve your parish and community alongside your fellow Knights."
 button:
   enable: true
-  label: "Fork Deploy and Edit Online 🚀"
-  link: "https://app.sitepins.com/new/clone?name=Hugoplate&repository=https://github.com/zeon-studio/hugoplate?aff=hugoplate"
+  label: "Contact Our Council"
+  link: "contact/"
 
-# don't create a separate page
+# Don't create a separate page
 build:
   render: "never"
 ---
