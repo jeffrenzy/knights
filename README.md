@@ -284,11 +284,3 @@ If you need a custom theme, theme customization, or complete website development
 
 
 
-Run this to update site:
-
-npm run build -- --destination docs --baseURL "https://jeffrenzy.github.io/knights/"
-touch docs/.nojekyll
-git add .
-git add -f docs
-git commit -m "Update website"
-git push

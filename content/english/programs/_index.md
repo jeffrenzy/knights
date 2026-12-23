@@ -1,20 +1,19 @@
 ---
-title: "Council Events"
-description: "Explore events and activities from our council."
+title: "Council Programs"
+description: "Explore programs from our council."
 layout: single
 draft: false
 ---
 
-## Get Involved
+## Our Programs
 
-Explore opportunities for fellowship, charitable service,
-and parish activities.
+Explore opportunities for free things and fellowship.
 
 {{< posts-grid section="programs" columns="3" limit="9" >}}
 
 ## Have a Question?
 
-Contact our council for more information about an event
+Contact our council for more information about a program
 or how you can participate.
 
 {{< button label="Contact Us" link="contact/" style="solid" >}}
