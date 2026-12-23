@@ -1,0 +1,151 @@
+{{ define "main" }}
+{{ with resources.Get "css/calendar.css" }}
+  {{ $css := . | resources.ExecuteAsTemplate "css/koc-calendar.css" $ | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+{{ else }}
+  {{ errorf "Calendar stylesheet missing: save calendar.css at assets/css/calendar.css in the project root." }}
+{{ end }}
+{{ $events := slice }}
+{{ range .RegularPagesRecursive }}
+  {{ $eventDate := .Date.Format "2006-01-02" }}
+  {{ with .Params.event_date }}
+    {{ $eventDate = time.Format "2006-01-02" . }}
+  {{ end }}
+  {{ $events = $events | append (dict "date" $eventDate "title" .Title "url" .RelPermalink) }}
+{{ end }}
+
+<section class="koc-calendar" aria-labelledby="koc-calendar-heading">
+  <header class="koc-calendar-intro">
+    <p class="koc-calendar-eyebrow">Knights of Columbus</p>
+    <h1 id="koc-calendar-heading">{{ .Title }}</h1>
+    {{ with .Content }}<div class="koc-calendar-description">{{ . }}</div>{{ end }}
+  </header>
+
+  <div class="koc-calendar-controls">
+    <h2 id="koc-calendar-month" aria-live="polite" aria-atomic="true"></h2>
+    <div class="koc-calendar-buttons" aria-label="Calendar navigation">
+      <button type="button" data-calendar-action="previous" aria-label="Previous month">&#8592;</button>
+      <button type="button" data-calendar-action="today">Today</button>
+      <button type="button" data-calendar-action="next" aria-label="Next month">&#8594;</button>
+    </div>
+  </div>
+
+  <p class="koc-calendar-help">Select an event to see its details. On small screens, scroll the calendar sideways.</p>
+  <div class="koc-calendar-scroll" tabindex="0" role="region" aria-label="Monthly event calendar">
+    <table class="koc-calendar-table" aria-labelledby="koc-calendar-month">
+      <thead><tr>
+        <th scope="col"><abbr title="Sunday">Sun</abbr></th>
+        <th scope="col"><abbr title="Monday">Mon</abbr></th>
+        <th scope="col"><abbr title="Tuesday">Tue</abbr></th>
+        <th scope="col"><abbr title="Wednesday">Wed</abbr></th>
+        <th scope="col"><abbr title="Thursday">Thu</abbr></th>
+        <th scope="col"><abbr title="Friday">Fri</abbr></th>
+        <th scope="col"><abbr title="Saturday">Sat</abbr></th>
+      </tr></thead>
+      <tbody id="koc-calendar-days"></tbody>
+    </table>
+  </div>
+  <p id="koc-calendar-status" class="koc-calendar-status" aria-live="polite"></p>
+
+  <section class="koc-event-list" aria-labelledby="events-list-heading">
+    <h2 id="events-list-heading">All Events</h2>
+
+    <ul class="koc-event-list-items">
+      {{ range sort $events "date" "asc" }}
+        <li class="koc-event-list-item">
+          <time datetime="{{ .date }}" class="koc-event-list-date">
+            {{ time.Format "Jan 2, 2006" .date }}
+          </time>
+          <a href="{{ .url }}" class="koc-event-list-link">
+            {{ .title }}
+          </a>
+        </li>
+      {{ else }}
+        <li>No events have been posted yet.</li>
+      {{ end }}
+    </ul>
+  </section>
+  
+  <noscript>
+    <p class="koc-calendar-help">Enable JavaScript to use the monthly calendar. You can still open every event from the All Events list above.</p>
+  </noscript>
+</section>
+
+
+<script type="application/json" id="koc-calendar-data">{{ $events | jsonify | safeJS }}</script>
+<script>
+(() => {
+  'use strict';
+  const root = document.querySelector('.koc-calendar');
+  if (!root) return;
+  const events = JSON.parse(document.getElementById('koc-calendar-data').textContent) || [];
+  const days = root.querySelector('#koc-calendar-days');
+  const heading = root.querySelector('#koc-calendar-month');
+  const status = root.querySelector('#koc-calendar-status');
+  const today = new Date();
+  let month = new Date(today.getFullYear(), today.getMonth(), 1, 12);
+  const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
+  const dayFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'full' });
+  const byDate = new Map();
+  for (const event of events) {
+    if (!byDate.has(event.date)) byDate.set(event.date, []);
+    byDate.get(event.date).push(event);
+  }
+  for (const items of byDate.values()) items.sort((a, b) => a.title.localeCompare(b.title));
+  function dateKey(date) {
+    return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+  }
+  function render() {
+    const label = monthFormat.format(month);
+    heading.textContent = label;
+    root.querySelector('[data-calendar-action="today"]').disabled =
+      month.getFullYear() === today.getFullYear() &&
+      month.getMonth() === today.getMonth();
+    days.replaceChildren();
+    const first = new Date(month.getFullYear(), month.getMonth(), 1, 12);
+    first.setDate(first.getDate() - first.getDay());
+    let count = 0;
+    for (let week = 0; week < 6; week++) {
+      const row = document.createElement('tr');
+      for (let day = 0; day < 7; day++) {
+        const date = new Date(first);
+        date.setDate(first.getDate() + week * 7 + day);
+        const key = dateKey(date);
+        const inMonth = date.getMonth() === month.getMonth() && date.getFullYear() === month.getFullYear();
+        const cell = document.createElement('td');
+        if (!inMonth) cell.classList.add('koc-calendar-outside');
+        const number = document.createElement('time');
+        number.className = 'koc-calendar-date';
+        number.dateTime = key;
+        number.textContent = date.getDate();
+        number.setAttribute('aria-label', dayFormat.format(date));
+        if (key === dateKey(today)) number.setAttribute('aria-current', 'date');
+        cell.append(number);
+        for (const event of byDate.get(key) || []) {
+          const link = document.createElement('a');
+          link.className = 'koc-calendar-event';
+          link.href = event.url;
+          link.textContent = event.title;
+          link.setAttribute('aria-label', event.title + ', ' + dayFormat.format(date));
+          cell.append(link);
+          if (inMonth) count++;
+        }
+        row.append(cell);
+      }
+      days.append(row);
+    }
+    status.textContent = count ? `${count} event${count === 1 ? '' : 's'} in ${label}.` : `No events scheduled for ${label}.`;
+  }
+  root.querySelectorAll('[data-calendar-action]').forEach(button => {
+    button.addEventListener('click', () => {
+      const action = button.dataset.calendarAction;
+      month = action === 'today'
+        ? new Date(today.getFullYear(), today.getMonth(), 1, 12)
+        : new Date(month.getFullYear(), month.getMonth() + (action === 'next' ? 1 : -1), 1, 12);
+      render();
+    });
+  });
+  render();
+})();
+</script>
+{{ end }}

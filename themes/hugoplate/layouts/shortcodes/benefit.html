@@ -1,0 +1,29 @@
+{{- if not .Parent -}}
+  {{- errorf "The benefit shortcode must be inside a benefits shortcode: %s" .Position -}}
+{{- else if ne .Parent.Name "benefits" -}}
+  {{- errorf "The benefit shortcode must be directly inside benefits: %s" .Position -}}
+{{- end -}}
+{{- $icon := .Get "icon" | default "heart" -}}
+{{- $icons := dict
+  "cross" `<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>`
+  "users" `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/>`
+  "heart" `<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>`
+  "home" `<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z"/>`
+  "shield" `<path d="M12 3 3 7v5c0 5 9 9 9 9s9-4 9-9V7z"/><path d="m8 12 3 3 5-6"/>`
+-}}
+{{- if not (isset $icons $icon) -}}
+  {{- errorf "Unknown benefit icon %q. Choose cross, users, heart, home, or shield. %s" $icon .Position -}}
+{{- end -}}
+{{- $title := .Get "title" -}}
+{{- if not $title -}}
+  {{- errorf "Each benefit needs a title: %s" .Position -}}
+{{- end -}}
+<div class="koc-benefit">
+  <span class="koc-benefit__icon" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+      {{ index $icons $icon | safeHTML }}
+    </svg>
+  </span>
+  <h3 class="koc-benefit__title">{{ $title }}</h3>
+  <div class="koc-benefit__text">{{ .Inner | markdownify }}</div>
+</div>

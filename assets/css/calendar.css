@@ -1,0 +1,236 @@
+/* Hugo processes this stylesheet using the palette in data/theme.json. */
+{{ $theme := (index hugo.Data "theme") | default dict }}
+{{ $colors := $theme.colors | default dict }}
+{{ $light := (index $colors "default") | default dict }}
+{{ $dark := (index $colors "darkmode") | default dict }}
+{{ $lightTheme := $light.theme_color | default dict }}
+{{ $darkTheme := $dark.theme_color | default dict }}
+{{ $lightText := $light.text_color | default dict }}
+{{ $darkText := $dark.text_color | default dict }}
+
+/* Shared palette: theme colors first, fallback values if a token is absent. */
+.koc-calendar {
+  --cal-border: {{ $lightTheme.border | default "#eaeaea" }};
+  --cal-muted: {{ $lightText.text_light | default "#717171" }};
+  --cal-surface: {{ $lightTheme.body | default "#ffffff" }};
+  --cal-outside: {{ $lightTheme.light | default "#f6f6f6" }};
+  --cal-accent: {{ $lightTheme.primary | default "#121212" }};
+  --cal-chip: {{ $lightTheme.light | default "#f6f6f6" }};
+  --cal-chip-text: {{ $lightTheme.primary | default "#121212" }};
+  width: min(100% - 2rem, 76rem);
+  margin: 0 auto;
+  padding: 3rem 0 4rem;
+}
+
+.dark .koc-calendar {
+  --cal-border: {{ $darkTheme.border | default "#3e3e3e" }};
+  --cal-muted: {{ $darkText.text_light | default "#b4afb6" }};
+  --cal-surface: {{ $darkTheme.body | default "#1c1c1c" }};
+  --cal-outside: {{ $darkTheme.light | default "#222222" }};
+  --cal-accent: {{ $darkTheme.primary | default "#ffffff" }};
+  --cal-chip: {{ $darkTheme.light | default "#222222" }};
+  --cal-chip-text: {{ $darkTheme.primary | default "#ffffff" }};
+}
+
+/* Headings and fonts inherit Hugoplate's typography. */
+.koc-calendar-intro {
+  margin-bottom: 2rem;
+}
+
+.koc-calendar-eyebrow {
+  color: var(--cal-muted);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: .5rem;
+}
+
+.koc-calendar h1 {
+  margin: 0 0 .75rem;
+}
+
+.koc-calendar-description {
+  max-width: 44rem;
+}
+
+/* Calendar navigation. */
+.koc-calendar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: .75rem;
+}
+
+.koc-calendar-controls h2 {
+  margin: 0;
+}
+
+.koc-calendar-buttons {
+  display: flex;
+  gap: .4rem;
+}
+
+.koc-calendar-buttons button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: .5rem .85rem;
+  border: 1px solid var(--cal-border);
+  border-radius: .5rem;
+  background: var(--cal-surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.koc-calendar-buttons button:not(:disabled):hover {
+  background: var(--cal-chip);
+}
+
+.koc-calendar-buttons button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.koc-calendar-help,
+.koc-calendar-status {
+  color: var(--cal-muted);
+  font-size: .9rem;
+  margin: .75rem 0;
+}
+
+/* Monthly grid. Horizontal scrolling stays inside this element on mobile. */
+.koc-calendar-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--cal-border);
+  border-radius: .75rem;
+}
+
+.koc-calendar-table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  min-width: 700px;
+  margin: 0;
+  background: var(--cal-surface);
+}
+
+.koc-calendar-table th {
+  padding: .8rem .5rem;
+  color: var(--cal-muted);
+  font-size: .8rem;
+  text-align: center;
+  border-bottom: 1px solid var(--cal-border);
+}
+
+.koc-calendar-table abbr {
+  text-decoration: none;
+}
+
+.koc-calendar-table td {
+  height: 7.5rem;
+  padding: .5rem;
+  vertical-align: top;
+  border-right: 1px solid var(--cal-border);
+  border-bottom: 1px solid var(--cal-border);
+}
+
+.koc-calendar-table td:last-child {
+  border-right: 0;
+}
+
+.koc-calendar-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.koc-calendar-table td.koc-calendar-outside {
+  background: var(--cal-outside);
+}
+
+.koc-calendar-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin-bottom: .3rem;
+  font-size: .85rem;
+}
+
+.koc-calendar-outside .koc-calendar-date {
+  color: var(--cal-muted);
+}
+
+.koc-calendar-date[aria-current="date"] {
+  border: 2px solid var(--cal-accent);
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.koc-calendar-event {
+  display: block;
+  padding: .4rem .5rem;
+  margin: .25rem 0;
+  border-radius: .35rem;
+  background: var(--cal-chip);
+  color: var(--cal-chip-text);
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.koc-calendar-event:hover {
+  text-decoration: underline;
+}
+
+/* All Events list: the same palette as the calendar above. */
+.koc-event-list {
+  margin-top: 2.5rem;
+}
+
+.koc-event-list-items {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.koc-event-list-item {
+  padding: .9rem 0;
+  border-bottom: 1px solid var(--cal-border);
+}
+
+.koc-event-list-date {
+  display: block;
+  color: var(--cal-muted);
+  font-size: .9rem;
+  margin-bottom: .25rem;
+}
+
+.koc-event-list-link {
+  color: var(--cal-chip-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.koc-event-list-link:hover {
+  text-decoration: underline;
+}
+
+.koc-calendar :is(button, a, [tabindex]):focus-visible {
+  outline: 3px solid var(--cal-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .koc-calendar {
+    padding-top: 2rem;
+  }
+
+  .koc-calendar-table td {
+    height: 6.5rem;
+  }
+}

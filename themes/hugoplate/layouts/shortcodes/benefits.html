@@ -1,0 +1,50 @@
+{{- /* Use paired benefit shortcodes inside this wrapper. */ -}}
+<style>
+  .koc-benefits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 2rem;
+    margin: 2.5rem 0;
+    padding: 0;
+    color: inherit;
+  }
+  .koc-benefits .koc-benefit {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+  .koc-benefits .koc-benefit__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: 0 0 1rem;
+    border-radius: 50%;
+    color: inherit;
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+  .koc-benefits .koc-benefit__icon svg {
+    display: block;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: 0;
+  }
+  .koc-benefits .koc-benefit__title {
+    margin: 0 0 0.65rem;
+    font-size: 1.15rem;
+    line-height: 1.4;
+    color: inherit;
+  }
+  .koc-benefits .koc-benefit__text {
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  .koc-benefits .koc-benefit__text > :first-child { margin-top: 0; }
+  .koc-benefits .koc-benefit__text > :last-child { margin-bottom: 0; }
+</style>
+<div class="koc-benefits">
+  {{ .Inner | safeHTML }}
+</div>

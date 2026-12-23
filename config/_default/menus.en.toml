@@ -1,0 +1,101 @@
+############# English navigation ##############
+
+# main menu
+[[main]]
+name = "Home"
+url = "/"
+weight = 1
+
+[[main]]
+name = "About"
+weight = 2
+
+[[main]]
+name = "Overview"
+parent = "About"
+url = "/about/"
+weight = 1
+
+[[main]]
+name = "Our Council"
+parent = "About"
+url = "/about/council/"
+weight = 2
+
+[[main]]
+name = "Knights of Columbus"
+parent = "About"
+url = "/about/knights/"
+weight = 3
+
+[[main]]
+name = "Officers"
+parent = "About"
+url = "/officers/"
+weight = 3
+
+[[main]]
+name = "Membership"
+weight = 3
+
+[[main]]
+parent = "Membership"
+name = "Benefits"
+url = "/membership/benefits/"
+
+[[main]]
+parent = "Membership"
+name = "Join"
+url = "/contact/"
+
+[[main]]
+name = "Events"
+url = "/events/"
+weight = 4
+
+
+[[main]]
+name = "Programs"
+weight = 5
+
+[[main]]
+parent = "Programs"
+name = "Blog"
+url = "/blog"
+
+[[main]]
+parent = "Programs"
+name = "Contact"
+url = "/contact"
+
+[[main]]
+parent = "Programs"
+name = "Authors"
+url = "/authors"
+
+[[main]]
+parent = "Programs"
+name = "Categories"
+url = "/categories"
+
+[[main]]
+parent = "Programs"
+name = "404 Page"
+url = "/404"
+
+
+# footer menu
+[[footer]]
+name = "About"
+url = "/about"
+weight = 1
+
+[[footer]]
+name = "Elements"
+url = "/elements"
+weight = 2
+
+[[footer]]
+name = "Privacy Policy"
+url = "/privacy-policy"
+weight = 3
